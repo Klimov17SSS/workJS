@@ -1,0 +1,10 @@
+.alert {padding:15px;
+    border: 1px solid green;
+    border-radius: 4px;
+    color: lime;
+    background-color: darkgreen;}
+
+.body *{
+    margin:10px;
+    border: 1px solid blue;
+}

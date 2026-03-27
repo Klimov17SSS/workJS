@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+</head>
+
+<body>
+<script src="assets/js/javascript7.js"></script>
+<!--
+<script type="module">
+    import {sayHi} from 'assets/js/javascript7.js';
+    document.body.innerHTML = sayHi('John');
+
+</script>
+-->
+<BUTTON id="button">Нажми alt+shift+Click на мне!</BUTTON>
+<img id="ball" src="/images/41932.jpg" style="position: absolute; width:100px; cursor:grab">
+<SCRIPT>
+    //обработка  нажатия на мяч
+    ball.onmousemove = e =>{
+        //функиця перемещения мяча за курсором
+        const m = e => {
+            //вычисляем координаты: курсора минус половина размера = центр мяча под курсором
+                        ball.style.left = e.pageX - 50 + 'px';// 50 = width/1
+                        ball.style.top = e.pageY - 50 + 'px';};// 50 = height/2
+        //сразу перемещаем мяч в точку первого клика
+        m(e);
+        //вешаем обработчик движения мыши на document
+        document.body.onmouseup =m;
+        //обработчики отпускания кнопки мыши
+        document.onmousemove = () => document.onmousemove = document.onmousemove=null;
+    }
+</SCRIPT>
+<!-- 4.3 СОбытия:change, input, cut, copy, paste-->
+<!--событие change-->
+<select onchange="console.log(this.value)">
+    <option value=" ">Выбирите что-нибудь</option>
+    <option value="1">Вариант 1</option>
+    <option value="2">Вариант 2</option>
+    <option value="3">Вариант 3</option>
+</select>
+<!--событие input-->
+<input type="text" id="input"> oninput: <span id="result"></span>
+<script>
+    input.oninput=function (){
+        result.innerHTML = input.value;
+    };
+</script>
+<!-- События cut/copy/pase-->
+<input type="text" id="input1">
+<script>
+    input1.oncut =input1.oncopy =input1.onpaste=function (event){
+        console.log(event.type + ' - '+ event.clipboardData.getData('text/plain'));
+       return false;
+    };
+</script>
+
+<!-- 4.4 отправка формы: событие и метод submit-->
+<form onsubmit="console.log('submit!'); return false;">
+    Первый пример: нажмите на enter: <input type="text" value="Текст">
+    Второй пример: нажмите на кнопку "Отправить": <input type="submit" value="Отправить">
+</form>
+<script>
+    let form = document.createElement('form');
+    form.action = 'https://gogle.com/search';
+    form.method='get';
+
+    form.innerHTML= '<input name="q" value="cats name" >';
+    document.body.append(form);
+    form.submit();
+    //form.submit;
+</script>
+<!-- Страница: DOMContentLoaded,load,beforeunload,unload-->
+<script>
+    function ready(){
+        console.log('DOM готов');
+        console.log(`Размер изображения: ${img.offsetWidth}x${img.offsetHeight}`);
+    }
+    document.addEventListener('DOMContentLoaded', ready)
+</script>
+<img id="img" src="">
+
+</body>
+</html>
